@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 RUNS = [ROOT / "runs_audit" / "20261206_2221" / "frames",
         ROOT / "runs_audit" / "20261206_2159" / "frames"]
-FRAMES_DIR = Path(r"D:\Cache\its_frames_1210")
+FRAMES_DIR = (ROOT / "inputs" / "its_frames_1210")
 K3 = 3
 
 

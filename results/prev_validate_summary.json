@@ -1,0 +1,11 @@
+{
+  "source": "results/prev_validate.json (sum across the 13 saved per_camera records)",
+  "audit": "Saved total.fire_v1 and total.fire_F were incorrectly left at zero; this file sums the saved camera counters, without rerunning detection.",
+  "rounds": 83,
+  "cameras": 13,
+  "frames": 1936,
+  "vehicle_boxes": 2111,
+  "negative_regions": 5709,
+  "v1": {"evidence_boxes": 1565, "negative_fires": 1249, "negative_fire_rate_pct": 21.88},
+  "F": {"evidence_boxes": 1515, "negative_fires": 178, "negative_fire_rate_pct": 3.12}
+}

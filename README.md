@@ -2,20 +2,26 @@
 
 고정식 ITS CCTV에서 차량 검출 후 점등 근거가 확인되는 범위를 살폈습니다. 아래 수치는 실제 무등화 차량 검출 성능이 아니라, 점등 단서를 찾은 결과입니다.
 
-> 상태: **최종보고서 공개본**
+## 보고서
 
 - [연구 초록 (PDF)](report/abstract.pdf)
-- [최종보고서 공개본 (PDF)](report/report-draft.pdf)
+- [최종보고서 공개 상세판 (PDF)](report/report-draft.pdf) · 기존 공유 주소 유지
+- [빈 영역 오발 수치 정정](results/prev_validate_summary.json): 과거 결과 파일의 전체 오발 0건은 누적 누락입니다. 카메라별 저장값을 합산하면 v1은 1,249/5,709, F는 178/5,709입니다.
 
-공개본은 같은 링크에서 갱신합니다. 학교 제출용에서 촬영 장면과 개인정보를 제외했습니다.
+## 실험 자료
 
-## 공개 자료
-
-- `src/`: 규칙 G, 픽셀 개수 민감도, 차체 색 대비 조건 평가 코드
-- `results/rule_G_night.json`: 527장, 차량 상자 1,661개, 빈 영역 3,006곳 평가
-- `results/rule_G.json`: 이전 촬영분 및 합성 통제쌍 검증
-- `results/k_sweep.json`: 픽셀 개수 기준 1·2·3·5·8 비교
-- `results/hue_gate.json`: 차체 색 대비 조건 비교
+| 확인하고 싶은 것 | 파일 |
+|---|---|
+| 차량 검출 후 후보 픽셀로 판정하는 방법 | [규칙 G 구현](src/rule_G.py) · [야간 비교](src/rule_G_night.py) |
+| 규칙 F와 G가 같은 527장에서 어떻게 달랐는지 | [야간 수치](results/rule_G_night.json) |
+| 다른 촬영분과 합성 통제쌍에서 재확인한 결과 | [검증 수치](results/rule_G.json) |
+| 픽셀 개수 3개를 선택한 이유 | [코드](src/k_sweep.py) · [집계](results/k_sweep.json) |
+| 차체 색 대비 조건을 채택하지 않은 이유 | [코드](src/hue_gate.py) · [집계](results/hue_gate.json) |
+| 검출 상자 크기·위치 변경이 결과에 미친 영향 | [확장 집계](results/box_grid.json) · [확장 코드](src/box_grid.py) · [이동 집계](results/box_shift.json) · [이동 코드](src/box_shift.py) |
+| 1080p 및 연속 프레임 비교 | [코드](src/cctv1080_temporal.py) · [1080p 집계](results/cctv1080_temporal.json) |
+| 상자 폭별 관측과 CPU 속도 참고 | [폭별 집계](results/prev_size_buckets.json) · [CPU 환경 측정](results/cpu_latency.json) |
+| 이전 ITS 전체 집계를 계산한 코드 | [정정한 집계 원본 코드](src/prev_validate.py) |
+| 가설별 결과를 한눈에 비교 | [가설별 컬러 그래프](figures/fig_hypothesis_trials.png) · [문턱 컬러 그래프](figures/fig_threshold_tradeoff.png) |
 
 ## 결과 해석
 
@@ -23,7 +29,12 @@
 - 통제쌍의 점등 재현율은 73.3%에서 91.7%로 높아졌습니다. 이는 합성 통제 조건의 결과입니다.
 - 실제 ITS 관측에서는 미점등이 확인된 차량이 없었습니다. 실제 미점등 재현율은 계산할 수 없습니다.
 
-## 재현 범위
+## 검산과 재현 범위
+
+- [카메라명을 제거한 오발 집계](results/prev_validate_camera_counts.json)는 [검산 스크립트](src/reconcile_audit_totals.py)로 확인할 수 있습니다. 저장소에서 `python src/reconcile_audit_totals.py`를 실행하면 되며, 영상이나 외부 패키지가 필요 없습니다.
+- [실험별 표본 정의와 정정 기록](docs/experiment-notes.md)을 함께 남겼습니다.
+- 실험 스크립트의 로컬 절대경로는 저장소 상대경로로 바꿨습니다. 관측 영상이 필요한 실험은 직접 접근 권한이 있는 데이터와 모델을 준비해야 합니다.
+
 
 Python, NumPy, OpenCV, Ultralytics를 사용했습니다. 기존 실험 코드는 원래 평가 환경의 데이터 및 가중치 경로를 전제로 합니다. 원본을 공개하지 않으므로 기존 측정값은 JSON에서 검토할 수 있지만, 공개 자료만으로 동일한 실험을 다시 실행할 수는 없습니다.
 

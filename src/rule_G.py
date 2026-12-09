@@ -17,7 +17,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
-SRC = Path(r"D:\Cache\its_night")
+SRC = (ROOT / "inputs" / "its_night")
 
 
 def read(p):
@@ -127,7 +127,7 @@ outA = {"images": img_n,
 print("A", outA, flush=True)
 
 # ---------- 표본 B: 짝 대조 합성 ----------
-fdir = Path(r"D:\Cache\its_frames_1210")
+fdir = (ROOT / "inputs" / "its_frames_1210")
 cams = sorted(p for p in fdir.iterdir() if p.is_dir() and any(p.glob("f_*.png")))
 frames, bgsB = {}, {}
 for c in cams:
